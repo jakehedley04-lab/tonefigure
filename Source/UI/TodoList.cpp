@@ -94,8 +94,13 @@ void TodoList::paint (juce::Graphics& g)
         g.drawRect (box, 1.0f);
         if (row.checked)
         {
-            g.setFont (Fonts::type (15.0f, true));
-            g.drawText ("x", box.expanded (2), juce::Justification::centred);
+            // small inked tick, slightly overshooting the box like a hand/typewriter mark
+            juce::Path tick;
+            tick.startNewSubPath (box.getX() + 1.5f, box.getCentreY());
+            tick.lineTo (box.getX() + box.getWidth() * 0.42f, box.getBottom() - 1.5f);
+            tick.lineTo (box.getRight() + 2.5f, box.getY() - 2.5f);
+            g.setColour (Colours::ink);
+            g.strokePath (tick, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
         }
         g.setFont (Fonts::type (12.5f, row.checked ? false : true));
         g.setColour (Colours::ink.withAlpha (row.checked ? 0.38f : 0.9f));
